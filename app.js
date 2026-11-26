@@ -5,11 +5,11 @@
  * The rules:
  *   - The data is the truth. A listener changes recipes, meal or openId, then calls render().
  *     No listener changes a card by hand.
- *   - One listener on the filter bar, one on the recipe list, one on the document for the Escape key.
- *     No listener on each button.
+ *   - One listener on the filter bar, one on the recipe list for clicks, one on the document for the Escape key,
+ *     and two on the recipe list for swipes (pointerdown and pointerup). No listener on each button.
  */
 import { recipes as startingRecipes } from './recipe-data.js';
-import { filterRecipes, toggleFavorite } from './recipes.js';
+import { filterRecipes, toggleFavorite, swipeDirection } from './recipes.js';
 import { makeCard } from './cards.js';
 
 // The page's data. Ready to use.
@@ -59,5 +59,17 @@ function render() {
  *    When a card's steps are open and the key is Escape, close them (openId becomes null), render(),
  *    and put focus on that card's Show steps button.
  */
+
+/*
+ * 5. Swipes: a swipe on the recipe list moves to the next filter or the one before, on a phone or with the mouse.
+ *    One pointerdown listener and one pointerup listener on list:
+ *    - pointerdown keeps where the pointer went down: its event.clientX, in startX.
+ *    - pointerup asks swipeDirection(startX, event.clientX) what the pointer did.
+ *      'left' moves meal to the next filter in meals (All, then Breakfast, Lunch, Dinner, ♥ Favorites);
+ *      'right' moves it to the one before. At the first or the last filter it stays where it is.
+ *      Then render(). A 'tap' changes nothing and doesn't render: the click listener above handles taps.
+ *    meals, ready to use: the filter buttons' data-meal values, in the order the buttons are in.
+ */
+const meals = [...filterBar.querySelectorAll('button')].map((button) => button.dataset.meal);
 
 render();

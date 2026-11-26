@@ -3,7 +3,7 @@
 // You don't need to change this file.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { filterRecipes, toggleFavorite } from './recipes.js';
+import { filterRecipes, toggleFavorite, swipeDirection } from './recipes.js';
 
 // A fresh copy for every test, so one test can never change another's recipes.
 function sampleRecipes() {
@@ -75,4 +75,23 @@ test('toggleFavorite: always gives back a new array, even for an id that is not 
   assert.notEqual(result, recipes,
     'toggleFavorite gave back the same array it was given. Give back a new one (map makes a new array).');
   assert.deepEqual(result, sampleRecipes(), "No recipe has the id 'pizza', so every recipe should stay as it was.");
+});
+
+test('swipeDirection: 50 pixels or more to the left is left', () => {
+  assert.equal(swipeDirection(320, 180), 'left',
+    "Down at 320 and up at 180 is 140 pixels to the left: swipeDirection(320, 180) should give back 'left'.");
+  assert.equal(swipeDirection(300, 250), 'left',
+    "Down at 300 and up at 250 is exactly 50 pixels to the left, and exactly 50 counts: 'left'.");
+});
+
+test('swipeDirection: 50 pixels or more to the right is right', () => {
+  assert.equal(swipeDirection(100, 150), 'right',
+    "Down at 100 and up at 150 is exactly 50 pixels to the right, and exactly 50 counts: 'right'.");
+  assert.equal(swipeDirection(40, 400), 'right', "Down at 40 and up at 400 is a long swipe right: 'right'.");
+});
+
+test('swipeDirection: less than 50 pixels either way is a tap', () => {
+  assert.equal(swipeDirection(200, 230), 'tap', "30 pixels to the right is a tap, not a swipe: 'tap'.");
+  assert.equal(swipeDirection(230, 201), 'tap', "29 pixels to the left is a tap too: 'tap'.");
+  assert.equal(swipeDirection(150, 150), 'tap', "Coming up where it went down is a tap: 'tap'.");
 });

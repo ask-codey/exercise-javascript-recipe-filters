@@ -81,6 +81,8 @@ button:focus-visible {
 }
 
 #recipe-list {
+  /* Leaves sideways finger moves to the page's swipe code, and up-and-down ones to the browser's scrolling. */
+  touch-action: pan-y;
   list-style: none;
   margin: 0;
   padding: 0;

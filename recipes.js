@@ -33,3 +33,18 @@ export function filterRecipes(recipes, meal) {
 export function toggleFavorite(recipes, id) {
   return recipes;
 }
+
+/*
+ * Say what a pointer did on the recipe list, from where it went down (startX) and where it came up (endX),
+ * both in pixels from the window's left edge, as event.clientX gives them.
+ *   50 pixels or more to the left  -> 'left'
+ *   50 pixels or more to the right -> 'right'  (exactly 50 counts, either way)
+ *   less than 50 either way        -> 'tap'
+ *
+ * swipeDirection(320, 180) -> 'left'   (180 - 320 is -140)
+ * swipeDirection(100, 150) -> 'right'  (150 - 100 is exactly 50)
+ * swipeDirection(200, 230) -> 'tap'    (only 30 pixels)
+ */
+export function swipeDirection(startX, endX) {
+  return '';
+}
